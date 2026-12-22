@@ -37,3 +37,7 @@ drixl = "drixl.cli:cli"
 Homepage = "https://github.com/SamoTech/DRIXL"
 Repository = "https://github.com/SamoTech/DRIXL"
 Issues = "https://github.com/SamoTech/DRIXL/issues"
+
+
+[tool.setuptools.packages.find]
+include = ["drixl", "drixl.*"]
