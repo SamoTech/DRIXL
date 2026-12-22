@@ -4,6 +4,8 @@ Tests for DRIXL CLI commands.
 Run with: pytest tests/test_cli.py
 """
 
+from importlib.metadata import version
+
 import pytest
 from click.testing import CliRunner
 from drixl.cli import cli
@@ -18,7 +20,7 @@ def test_cli_version(runner):
     """Test drixl --version."""
     result = runner.invoke(cli, ['--version'])
     assert result.exit_code == 0
-    assert '0.2.0' in result.output
+    assert result.output.strip().endswith(f"version {version('drixl')}")
 
 
 def test_parse_valid_message(runner):
